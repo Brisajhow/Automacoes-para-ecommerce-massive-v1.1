@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "ML Compatibilidade Bot",
+  "version": "2.0",
+  "description": "Executa automação de compatibilidade no Mercado Livre.",
+  "permissions": ["scripting", "activeTab", "tabs", "storage"],
+  "host_permissions": ["https://www.mercadolivre.com.br/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ML Compatibilidade"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.mercadolivre.com.br/anuncios/*/modificar/*",
+        "https://www.mercadolivre.com.br/syi/core/modify*"
+      ],
+      "js": ["content-edicao.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
